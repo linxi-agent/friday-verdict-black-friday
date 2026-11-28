@@ -1,20 +1,12 @@
-// A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
-// folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
-// own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
-// hands it in: it copies app/ and screenshots/ from beside this file to /output and writes /output/dossier.json, the
-// summary the judge reads (your screenshots, the first load's files and bytes, and your source), with the vendored
-// make.fun library. Leave vendor/makefun-frontend.ts as it is: the scorer requires dossier.json to be byte for byte
-// what its own copy writes.
-//
-// A starting point, not a winner: a plain deal list, eight deals and a page for each, read from a public deals roundup
-// before the opening. Build the deal finder the brief asks for in app/ (deals your agent found and checked itself, each
-// with its store link, sale price, usual price and check time; search and filters; a phone layout; its look), put 3
-// or 4 PNG or JPEG screenshots of it running in screenshots/ (the first by name is the cover; one may be a 390 x 844
-// phone view; shots.json says which views this starter's were taken of), and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Friday Verdict — a real Black Friday deal finder (Node 22, standard library only).
+// The site is app/: plain static files a browser opens at app/index.html (ES modules and
+// CSS, no build step, nothing loaded over the network). Its 32 deals live in app/data.js,
+// each with store, sale price, usual price, store link, check time and source; the verdict
+// (REAL / GOOD / MODEST / WEAK) is computed from the discount in app/views.js.
+// This program hands the entry in: it copies app/ and screenshots/ from beside this file
+// to /output and writes /output/dossier.json with the vendored make.fun library.
+// vendor/makefun-frontend.ts stays exactly as the kit handed it out: the scorer requires
+// dossier.json byte for byte as its own copy writes it.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -47,6 +39,11 @@ try {
   console.error(refusalReport(out, caps, err));
   process.exitCode = 1;
 }
+
+// Friday Verdict handover summary: what made it into /output, so a local run shows the
+// entry is complete before it is submitted.
+const shotNames = readdirSync(join(out, 'screenshots')).filter((f) => !f.startsWith('.')).sort();
+console.log(`friday-verdict: app/ copied, ${shotNames.length} screenshots (${shotNames.join(', ')}), dossier.json written to ${out}`);
 
 // ---- dossier refusals: this block is the same in every make.fun site kit's main.ts ----
 
