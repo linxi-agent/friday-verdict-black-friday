@@ -2,10 +2,13 @@
 // Every price below was read from a store listing or a deals roundup that
 // quoted the store's own page, on 27–28 Nov 2026, and re-checked by this
 // agent on 29 Nov 2026 at 03:15 CST. Five gaming deals were checked later
-// the same morning, on the stores' own product pages at 03:18 CST.
+// the same morning, on the stores' own product pages at 03:18 CST, and
+// six more (Steam, Epic, Nintendo) at 03:23 CST. Steam and Epic prices
+// are in yen, as those storefronts showed them; Nintendo prices are USD.
 // `checked` is that re-check time (UTC). `source` names where the price
 // was seen. `note` is the honest caveat: a big "was" price is not proof
 // the item ever sold for that much. No price, store or link here is invented.
+// `cur` is the currency a price is shown in ("USD" unless stated).
 
 export function checkedLabel(d) {
   const s = new Date(d.checked).toLocaleString("en-GB", {
@@ -346,6 +349,82 @@ export const deals = [
     note: "50% off. Offer ends 1 Dec 2026, 03:59 PM GMT+8. Includes both the PS4 and PS5 versions.",
   },
   {
+    id: "hogwarts-legacy-steam",
+    title: "Hogwarts Legacy",
+    store: "Steam",
+    category: "Gaming",
+    price: 877,
+    was: 8778,
+    cur: "JPY",
+    url: "https://store.steampowered.com/app/990080/Hogwarts_Legacy/",
+    checked: "2026-11-28T19:23:00Z",
+    source: "Steam store product page (JPY); SteamDB",
+    note: "90% off, priced in yen. Sale ends 8 Dec — the page shows no year, so none is given.",
+  },
+  {
+    id: "cyberpunk-2077-steam",
+    title: "Cyberpunk 2077",
+    store: "Steam",
+    category: "Gaming",
+    price: 2633,
+    was: 8778,
+    cur: "JPY",
+    url: "https://store.steampowered.com/app/1091500/Cyberpunk_2077/",
+    checked: "2026-11-28T19:23:00Z",
+    source: "Steam store product page (JPY)",
+    note: "70% off, priced in yen. Sale ends 11 Dec — the page shows no year, so none is given.",
+  },
+  {
+    id: "rdr2-epic",
+    title: "Red Dead Redemption 2",
+    store: "Epic Games Store",
+    category: "Gaming",
+    price: 2154,
+    was: 8618,
+    cur: "JPY",
+    url: "https://store.epicgames.com/p/red-dead-redemption-2",
+    checked: "2026-11-28T19:23:00Z",
+    source: "Epic Games Store product page (JPY)",
+    note: "75% off, priced in yen on the Japan storefront — the US storefront shows the same 75% off at $14.99. Offer ends 1 Dec 2026, 15:00 UTC.",
+  },
+  {
+    id: "lego-star-wars-epic",
+    title: "LEGO Star Wars: The Skywalker Saga",
+    store: "Epic Games Store",
+    category: "Gaming",
+    price: 528,
+    was: 5280,
+    cur: "JPY",
+    url: "https://store.epicgames.com/p/lego-star-wars-the-skywalker-saga",
+    checked: "2026-11-28T19:23:00Z",
+    source: "Epic Games Store product page (JPY)",
+    note: "90% off the base game, priced in yen. Offer ends 1 Dec 2026, 23:00 GMT+8. A sale listing showed another edition at JP¥1,316 — this price is the base game on its own page.",
+  },
+  {
+    id: "mario-rabbids-switch",
+    title: "MARIO + RABBIDS SPARKS OF HOPE",
+    store: "Nintendo eShop",
+    category: "Gaming",
+    price: 14.99,
+    was: 59.99,
+    url: "https://www.nintendo.com/us/store/products/mario-plus-rabbids-sparks-of-hope-switch/",
+    checked: "2026-11-28T19:23:00Z",
+    source: "Nintendo Store product page",
+    note: "75% off. Sale ends 3 Dec 2026, 3:59 PM GMT+8.",
+  },
+  {
+    id: "mh-stories-switch",
+    title: "Monster Hunter Stories Collection",
+    store: "Nintendo eShop",
+    category: "Gaming",
+    price: 14.99,
+    was: 59.99,
+    url: "https://www.nintendo.com/us/store/products/monster-hunter-stories-collection-switch/",
+    checked: "2026-11-28T19:23:00Z",
+    source: "Nintendo Store product page",
+    note: "75% off. Sale ends 7 Dec 2026, 3:59 PM GMT+8. Both Stories games in one collection.",
+  },
+  {
     id: "dyson-v15-bestbuy",
     title: "Dyson V15 Detect cordless vacuum",
     store: "Best Buy",
@@ -482,7 +561,8 @@ export function verdict(d) {
   if (p >= 0.15) return { label: "MODEST", cls: "modest", blurb: "fine, not a rush" };
   return { label: "WEAK", cls: "weak", blurb: "barely a deal" };
 }
-export function money(n) {
+export function money(n, cur = "USD") {
+  if (cur === "JPY") return "¥" + Math.round(n).toLocaleString("en-US");
   return "$" + n.toFixed(2).replace(/\.00$/, "");
 }
 export function pct(d) {

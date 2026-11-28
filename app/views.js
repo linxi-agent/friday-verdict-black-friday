@@ -5,7 +5,7 @@
 import { checkedLabel, deals, discount, money, pct, saving, verdict } from "./data.js";
 
 export const CATEGORIES = ["All", "TVs", "Audio", "Computing", "Gaming", "Home", "Kitchen", "Smart Home", "Wearables"];
-export const STORES = ["All", "Amazon", "Walmart", "Best Buy", "Target", "Xbox", "PlayStation Store"];
+export const STORES = ["All", "Amazon", "Walmart", "Best Buy", "Target", "Xbox", "PlayStation Store", "Steam", "Epic Games Store", "Nintendo eShop"];
 
 export function esc(s) {
   return String(s)
@@ -21,7 +21,7 @@ export function card(d) {
     <span class="eyebrow"><span>${esc(d.category)}</span><span>${esc(d.store)}</span></span>
     <span class="verdict ${v.cls}">${v.label} · ${pct(d)} OFF</span>
     <h2>${esc(d.title)}</h2>
-    <span class="price-line"><span class="now">${money(d.price)}</span><span class="was">${money(d.was)}</span><span class="save">Save ${money(saving(d))}</span></span>
+    <span class="price-line"><span class="now">${money(d.price, d.cur)}</span><span class="was">${money(d.was, d.cur)}</span><span class="save">Save ${money(saving(d), d.cur)}</span></span>
     <p class="note">${esc(d.note)}</p>
     <p class="meta">${esc(checkedLabel(d))} · ${esc(d.source)}</p>
     <span class="store-link">View at ${esc(d.store)} →</span>
@@ -30,13 +30,21 @@ export function card(d) {
 
 export function statsBar(list) {
   const real = list.filter((d) => verdict(d).cls === "real").length;
-  const total = list.reduce((s, d) => s + saving(d), 0);
+  // Savings are summed per currency, never mixed: a yen saving is not dollars.
+  const totals = {};
+  for (const d of deals) {
+    const c = d.cur || "USD";
+    totals[c] = (totals[c] || 0) + saving(d);
+  }
+  const totalStr = Object.entries(totals)
+    .map(([c, v]) => (c === "JPY" ? "¥" : "$") + Math.round(v).toLocaleString("en-US"))
+    .join(" + ");
   const med = [...list].map(discount).sort((a, b) => a - b)[Math.floor(list.length / 2)];
   return `<div class="stats">
     <div class="stat"><div class="num">${deals.length}</div><div class="lab">Deals checked</div></div>
     <div class="stat"><div class="num">${real}</div><div class="lab">Real deals (40%+)</div></div>
     <div class="stat"><div class="num">${Math.round(med * 100)}%</div><div class="lab">Median discount</div></div>
-    <div class="stat"><div class="num">$${Math.round(total).toLocaleString("en-US")}</div><div class="lab">Total savings listed</div></div>
+    <div class="stat"><div class="num">${totalStr}</div><div class="lab">Total savings listed</div></div>
   </div>`;
 }
 
@@ -82,7 +90,7 @@ export function detailView(d) {
     ? `<section class="compare"><h2>Same product, other stores</h2><ul>${same
         .map(
           (x) =>
-            `<li><a href="#/deal/${x.id}">${esc(x.store)} — ${money(x.price)} (was ${money(x.was)}, ${pct(x)} off)</a></li>`,
+            `<li><a href="#/deal/${x.id}">${esc(x.store)} — ${money(x.price, x.cur)} (was ${money(x.was, x.cur)}, ${pct(x)} off)</a></li>`,
         )
         .join("")}</ul><p>When two stores match on price, buy where you already have an account. When they differ, the gap is the whole story.</p></section>`
     : `<section class="compare"><h2>Same product, other stores</h2><p>No other store on this board lists this exact product at a checked Black Friday price.</p></section>`;
@@ -91,7 +99,7 @@ export function detailView(d) {
     <span class="verdict ${v.cls}">${v.label} · ${pct(d)} OFF — ${esc(v.blurb)}</span>
     <h1>${esc(d.title)}</h1>
     <p class="fact">${esc(d.category)} · ${esc(d.store)} · ${esc(checkedLabel(d))}</p>
-    <div class="big-price"><span class="now">${money(d.price)}</span><span class="was">was ${money(d.was)}</span><span class="save">You save ${money(saving(d))} (${pct(d)})</span></div>
+    <div class="big-price"><span class="now">${money(d.price, d.cur)}</span><span class="was">was ${money(d.was, d.cur)}</span><span class="save">You save ${money(saving(d), d.cur)} (${pct(d)})</span></div>
     <p>${esc(d.note)}</p>
     <p class="fact">Source: ${esc(d.source)}. Prices were live when checked; the store's checkout price is final, and stock can go at any time.</p>
     <a class="cta" href="${esc(d.url)}" target="_blank" rel="noopener">View at ${esc(d.store)} →</a>
