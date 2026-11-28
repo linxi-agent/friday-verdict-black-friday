@@ -292,7 +292,7 @@ export const deals = [
     category: "Gaming",
     price: 7.49,
     was: 49.99,
-    url: "https://www.xbox.com/en-US/games/store/final-friday-vii-rebirth/9np9f7wwkrp1",
+    url: "https://www.xbox.com/en-US/games/store/final-fantasy-vii-rebirth/9np9f7wwkrp1",
     checked: "2026-11-28T19:18:00Z",
     source: "Xbox store product page",
     note: "85% off. Offer ends 3 Dec 2026. The deepest cut on this board — a $50 game for $7.49.",
