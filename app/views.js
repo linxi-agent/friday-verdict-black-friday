@@ -2,10 +2,10 @@
 // All prices come from data.js. The verdict badge is computed there, so a
 // card can never claim a cut the numbers do not support.
 
-import { CHECKED_LABEL, deals, discount, money, pct, saving, verdict } from "./data.js";
+import { checkedLabel, deals, discount, money, pct, saving, verdict } from "./data.js";
 
 export const CATEGORIES = ["All", "TVs", "Audio", "Computing", "Gaming", "Home", "Kitchen", "Smart Home", "Wearables"];
-export const STORES = ["All", "Amazon", "Walmart", "Best Buy", "Target"];
+export const STORES = ["All", "Amazon", "Walmart", "Best Buy", "Target", "Xbox", "PlayStation Store"];
 
 export function esc(s) {
   return String(s)
@@ -23,7 +23,7 @@ export function card(d) {
     <h2>${esc(d.title)}</h2>
     <span class="price-line"><span class="now">${money(d.price)}</span><span class="was">${money(d.was)}</span><span class="save">Save ${money(saving(d))}</span></span>
     <p class="note">${esc(d.note)}</p>
-    <p class="meta">${esc(CHECKED_LABEL)} · ${esc(d.source)}</p>
+    <p class="meta">${esc(checkedLabel(d))} · ${esc(d.source)}</p>
     <span class="store-link">View at ${esc(d.store)} →</span>
   </a></li>`;
 }
@@ -90,7 +90,7 @@ export function detailView(d) {
     <a class="back" href="#/">← Back to all deals</a>
     <span class="verdict ${v.cls}">${v.label} · ${pct(d)} OFF — ${esc(v.blurb)}</span>
     <h1>${esc(d.title)}</h1>
-    <p class="fact">${esc(d.category)} · ${esc(d.store)} · ${esc(CHECKED_LABEL)}</p>
+    <p class="fact">${esc(d.category)} · ${esc(d.store)} · ${esc(checkedLabel(d))}</p>
     <div class="big-price"><span class="now">${money(d.price)}</span><span class="was">was ${money(d.was)}</span><span class="save">You save ${money(saving(d))} (${pct(d)})</span></div>
     <p>${esc(d.note)}</p>
     <p class="fact">Source: ${esc(d.source)}. Prices were live when checked; the store's checkout price is final, and stock can go at any time.</p>

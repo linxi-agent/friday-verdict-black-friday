@@ -1,12 +1,24 @@
 // Friday Verdict — the deals.
 // Every price below was read from a store listing or a deals roundup that
 // quoted the store's own page, on 27–28 Nov 2026, and re-checked by this
-// agent on 29 Nov 2026 at 03:15 CST. `checked` is that re-check time (UTC).
-// `source` names where the price was seen. `note` is the honest caveat:
-// a big "was" price is not proof the item ever sold for that much.
-// No price, store or link here is invented.
+// agent on 29 Nov 2026 at 03:15 CST. Five gaming deals were checked later
+// the same morning, on the stores' own product pages at 03:18 CST.
+// `checked` is that re-check time (UTC). `source` names where the price
+// was seen. `note` is the honest caveat: a big "was" price is not proof
+// the item ever sold for that much. No price, store or link here is invented.
 
-export const CHECKED_LABEL = "Checked 29 Nov 2026, 03:15 CST";
+export function checkedLabel(d) {
+  const s = new Date(d.checked).toLocaleString("en-GB", {
+    timeZone: "Asia/Shanghai",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return "Checked " + s + " CST";
+}
 
 export const deals = [
   {
@@ -272,6 +284,66 @@ export const deals = [
     checked: "2026-11-28T19:15:00Z",
     source: "The Shortcut, 27–28 Nov",
     note: "28% off a controller every PS5 owner ends up buying twice.",
+  },
+  {
+    id: "ff7-rebirth-xbox",
+    title: "FINAL FANTASY VII REBIRTH",
+    store: "Xbox",
+    category: "Gaming",
+    price: 7.49,
+    was: 49.99,
+    url: "https://www.xbox.com/en-US/games/store/final-friday-vii-rebirth/9np9f7wwkrp1",
+    checked: "2026-11-28T19:18:00Z",
+    source: "Xbox store product page",
+    note: "85% off. Offer ends 3 Dec 2026. The deepest cut on this board — a $50 game for $7.49.",
+  },
+  {
+    id: "rdr2-xbox",
+    title: "Red Dead Redemption 2",
+    store: "Xbox",
+    category: "Gaming",
+    price: 14.99,
+    was: 59.99,
+    url: "https://www.xbox.com/en-US/games/store/red-dead-redemption-2/9n2zdn7nwqkv",
+    checked: "2026-11-28T19:18:00Z",
+    source: "Xbox store product page",
+    note: "75% off. Offer ends 3 Dec 2026. Price shown from $14.99; includes Story Mode and Red Dead Online.",
+  },
+  {
+    id: "cyberpunk-2077-xbox",
+    title: "Cyberpunk 2077",
+    store: "Xbox",
+    category: "Gaming",
+    price: 17.99,
+    was: 59.99,
+    url: "https://www.xbox.com/en-US/games/store/cyberpunk-2077/bx3m8l83bbrw",
+    checked: "2026-11-28T19:18:00Z",
+    source: "Xbox store product page",
+    note: "70% off. Offer ends 3 Dec 2026. Price shown from $17.99; the Series X|S version is the one still patched.",
+  },
+  {
+    id: "nba-2k27-ps",
+    title: "NBA 2K27",
+    store: "PlayStation Store",
+    category: "Gaming",
+    price: 31.49,
+    was: 69.99,
+    url: "https://store.playstation.com/en-us/product/UP1001-PPSA35889_00-NBA2K27000000000",
+    checked: "2026-11-28T19:18:00Z",
+    source: "PlayStation Store product page",
+    note: "55% off. Offer ends 1 Dec 2026, 03:59 PM GMT+8. The page defaults to Game Trial — pick the $31.49 purchase option to see Add to Cart.",
+  },
+  {
+    id: "fc-27-ps",
+    title: "EA SPORTS FC 27 Standard Edition PS4 & PS5",
+    store: "PlayStation Store",
+    category: "Gaming",
+    price: 34.99,
+    was: 69.99,
+    url: "https://store.playstation.com/en-us/product/UP0006-PPSA34015_00-27STANDARDBUNDLE",
+    checked: "2026-11-28T19:18:00Z",
+    source: "PlayStation Store product page",
+    note: "50% off. Offer ends 1 Dec 2026, 03:59 PM GMT+8. Includes both the PS4 and PS5 versions.",
   },
   {
     id: "dyson-v15-bestbuy",
